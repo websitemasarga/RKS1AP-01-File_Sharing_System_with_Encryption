@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Share and Secure - Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="dashboard-body">
+  <!-- Background circles -->
+  <div class="bg-circle bg-circle-left dashboard-circle-left"></div>
+  <div class="bg-circle bg-circle-right dashboard-circle-right"></div>
+
+  <header class="main-header">
+    <div class="main-header-inner">
+      <div class="logo-area">
+        <img
+          src="/media/favicon.png"
+          alt="Program Studi Rekayasa Keamanan Siber"
+          class="logo-img"
+        />
+      </div>
+
+      <button id="logoutBtn" class="btn btn-header-logout" type="button">
+        ⟲ Logout
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <section class="user-greeting">
+      <h2>
+        Hi,
+        <span
+          id="usernameDisplay"
+          data-username="{{ username }}"
+        >
+          {{ username }}
+        </span>!
+      </h2>
+      <p>Send and receive encrypted files safely with ease.</p>
+    </section>
+
+    <section class="dashboard-grid">
+      <!-- File Sending Panel -->
+      <div class="panel panel-large">
+        <div class="panel-header">
+          <div class="panel-header-left">
+            <div class="panel-icon-box">
+              <span>📤</span>
+            </div>
+            <h3>File Sending Panel</h3>
+          </div>
+
+          <div class="panel-header-right">
+            <div class="panel-icon-box small">
+              <span>🔑</span>
+            </div>
+            <div class="key-text">
+              <span class="key-label">Encryption Method</span>
+              <span id="encryptionKey" class="key-value">Base64 + ZIP</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="upload-area">
+          <label for="uploadInput" id="uploadLabel" class="upload-dropzone">
+            <span class="upload-big-icon">⤴</span>
+            <p class="upload-title">Click to upload file</p>
+            <p class="upload-subtitle">or drag and drop</p>
+          </label>
+          <input type="file" id="uploadInput" hidden />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Send to</label>
+          <input
+            type="text"
+            id="sendTo"
+            class="text-input"
+            placeholder="Enter recipient username"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Delivery note</label>
+          <textarea
+            id="deliveryNote"
+            class="text-input textarea"
+            placeholder="Add any notes or instructions for the recipient..."
+          ></textarea>
+        </div>
+
+        <button id="sendFileBtn" class="btn btn-primary full-width send-btn">
+          🔐 Send Encrypted File
+        </button>
+
+        <p id="sendStatus" class="status-text"></p>
+      </div>
+
+      <!-- Received Files Panel -->
+      <div class="panel panel-medium">
+        <div class="panel-header">
+          <div class="panel-header-left">
+            <div class="panel-icon-box">
+              <span>📥</span>
+            </div>
+            <h3>Received files</h3>
+          </div>
+        </div>
+
+        <div class="received-box">
+          <div class="received-list" id="receivedList">
+            <!-- Items via JS (loadReceivedFiles) -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Decrypt Panel -->
+      <div class="panel panel-medium">
+        <div class="panel-header">
+          <div class="panel-header-left">
+            <div class="panel-icon-box">
+              <span>🔓</span>
+            </div>
+            <h3>Decrypt file</h3>
+          </div>
+        </div>
+
+        <div class="decrypt-area">
+          <div class="decrypt-dropzone" id="decryptDropzone">
+            <span class="upload-big-icon">📄</span>
+            <p class="upload-title">drag encrypted ZIP here</p>
+            <p id="decryptFileName" class="small-muted">No file selected</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">notes</label>
+            <input
+              type="text"
+              id="decryptNotes"
+              class="text-input"
+              placeholder="Optional notes..."
+            />
+          </div>
+
+          <button id="decryptBtn" class="btn btn-primary full-width">
+            decrypt file
+          </button>
+
+          <p id="decryptStatus" class="status-text"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

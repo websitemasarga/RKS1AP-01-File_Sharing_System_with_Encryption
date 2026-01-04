@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Share and Secure - Login</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="login-body">
+  <!-- Background circles -->
+  <div class="bg-circle bg-circle-left"></div>
+  <div class="bg-circle bg-circle-right"></div>
+
+  <!-- Top gradient area -->
+  <header class="login-header">
+    <div class="login-header-inner">
+      <div class="logo-area">
+        <img
+          src="media/favicon.png"
+          alt="Program Studi Rekayasa Keamanan Siber"
+          class="logo-img"
+        />
+      </div>
+
+      <button class="btn btn-header-login">
+        LOGIN
+      </button>
+    </div>
+  </header>
+
+  <!-- Card -->
+  <main class="login-main">
+    <div class="login-card">
+      <div class="login-avatar">
+        <div class="avatar-circle">
+          <svg class="avatar-svg" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" class="avatar-ring" />
+            <circle cx="32" cy="32" r="24" class="avatar-bg" />
+            <circle cx="32" cy="24" r="7" class="avatar-head" />
+            <ellipse cx="32" cy="39" rx="11" ry="8" class="avatar-body" />
+          </svg>
+        </div>
+      </div>
+
+      <h2 class="login-title">
+        Welcome to <span>Share and Secure</span>
+      </h2>
+      <p class="login-subtitle">
+        Access your encrypted files safely.
+      </p>
+
+      <!-- Form login: POST ke /login -->
+      <form
+        id="loginForm"
+        class="login-form"
+        method="post"
+        action="/login"
+      >
+        <div class="form-group">
+          <div class="input-label-row">
+            <span class="form-label">username</span>
+          </div>
+          <div class="input-wrapper input-pill">
+            <span class="input-icon material-icon">👤</span>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="username"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="input-label-row">
+            <span class="form-label">password</span>
+          </div>
+          <div class="input-wrapper input-pill">
+            <span class="input-icon material-icon">🔒</span>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="password"
+              required
+            />
+            <button type="button" class="eye-btn" id="togglePassword">👁</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary full-width login-main-btn">
+          LOGIN →
+        </button>
+
+        <!-- Error message dari Flask flash -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <p class="error-text">{{ message }}</p>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+      </form>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
